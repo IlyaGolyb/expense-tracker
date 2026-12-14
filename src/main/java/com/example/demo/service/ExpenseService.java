@@ -26,6 +26,16 @@ public class ExpenseService {
         return expenseRepository.save(expense);
     }
 
+    //Блок обновления
+    public Expense updateExpense(Long id, Expense updateExpense){
+        Expense existing = expenseRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Расход с ID " + id + " не найден"));
+
+        existing.setTitle(updateExpense.getTitle());
+        existing.setAmount(updateExpense.getAmount());
+
+        return expenseRepository.save(existing);
+    }
     //Блок удаления
     public void deleteExpense(Long id) {
         //Проверка существование записи

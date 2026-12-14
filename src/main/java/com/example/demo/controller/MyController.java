@@ -27,8 +27,13 @@ public class MyController {
         return expenseService.saveExpense(newExpense);
     }
 
+    //Обновляем существующий расход в БД
+    @PutMapping("/{id}")
+    public Expense updateExpense(@PathVariable Long id, @RequestBody Expense updateExpense){
+        return expenseService.updateExpense(id, updateExpense);
+    }
     @DeleteMapping("/{id}")
-    public void deleteExpence(@PathVariable Long id){
+    public void deleteExpense(@PathVariable Long id){
         expenseService.deleteExpense(id);
     }
 }

@@ -4,7 +4,7 @@ Backend-приложение для учета расходов, разрабо�
 
 ## Стек технологий
 
-* **Java 17**
+* **Java 21**
 * **Spring Boot**
 * **Spring Data JPA / Hibernate**
 * **H2 Database (In-Memory)**
@@ -14,6 +14,7 @@ Backend-приложение для учета расходов, разрабо�
 
 * `GET /expenses` - получить список всех расходов
 * `POST /expenses` - добавить новый расход
+* `PUT /expenses/{id}` - обновить расход по ID
 * `DELETE /expenses/{id}` - удалить расход по ID
 
 ## Как запустить
@@ -21,3 +22,8 @@ Backend-приложение для учета расходов, разрабо�
 1. Клонировать репозиторий или открыть проект в IntelliJ IDEA.
 2. Запустить главный класс `DemoApplication.java`.
 3. Приложение будет доступно по адресу `http://localhost:8080`.
+
+## Тесты
+
+Запуск модульных тестов:
+* `./gradlew test` (на Linux/MacOS) или `.\gradlew.bat test` (на Windows) - либо напрямую из IntelliJ IDEA.
